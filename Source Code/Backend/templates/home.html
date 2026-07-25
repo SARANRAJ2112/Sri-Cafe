@@ -1,35 +1,23 @@
-{% load static %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sri's Café</title>
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-</head>
 
-<body>
+{% extends "base.html" %}
 
-<header>
-    <h1>☕ Sri's Café</h1>
-</header>
+{% block title %}Home | Sri's Café{% endblock %}
 
-<section class="hero">
+{% block content %}
 
-    <h2>Taste & Trust</h2>
-
-    <p>
-        Fresh Food • Clean Service • Honest Prices
-    </p>
-
-    <div class="buttons">
-        <button>View Menu</button>
-        <button>Order Online</button>
+<nav class="navbar">
+    <div class="logo">
+        ☕ <span>Sri's Café</span>
     </div>
 
-</section>
+    <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Menu</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</nav>
 
-</body>
-</html>
+{% endblock %}
