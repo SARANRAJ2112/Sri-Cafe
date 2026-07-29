@@ -1,23 +1,402 @@
 
+    {% extends "base.html" %}
+    {% load static %}
 
+    {% block title %}Home | Sri's Café{% endblock %}
 
-{% extends "base.html" %}
+    {% block content %}
 
-{% block title %}Home | Sri's Café{% endblock %}
+    <nav class="navbar">
+        <div class="logo">
+            ☕ <span>Sri's Café</span>
+        </div>
 
-{% block content %}
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Menu</a></li>
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
 
-<nav class="navbar">
-    <div class="logo">
-        ☕ <span>Sri's Café</span>
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>Taste & Trust</h1>
+            <p>Experience the perfect blend of flavor and hospitality.</p>
+            <p>Fresh Food • Clean Service • Honest Prices</p>
+
+            <div class="hero-buttons">
+                <a href="#" class="btn primary-btn">View Menu</a>
+                <a href="#" class="btn secondary-btn">Order Online</a>
+            </div>
+
+        </div>
+
+    </section>
+    <section class="special-section">
+
+        <h2 class="section-title">Today's Special</h2>
+
+        <p class="section-subtitle">
+            Chef's Handpicked Favorites
+        </p>
+
+        <div class="special-container">
+
+            <div class="food-card">
+            
+                <img src="{% static 'images/pizza.avif' %}" alt="Veg Pizza">
+                <h3>Veg Pizza</h3>
+
+                <p class="price">₹199</p>
+
+                <a href="#" class="card-btn">Order Now</a>
+
+            </div>
+
+            <div class="food-card">
+                <img src="{% static 'images/burger.jpg' %}" alt="Burger">
+
+                <h3>Cheese Burger</h3>
+
+                <p class="price">₹149</p>
+
+                <a href="#" class="card-btn">Order Now</a>
+
+            </div>
+
+            <div class="food-card">
+                <img src="{% static 'images/coffee.avif' %}" alt="Coffee">
+
+                <h3>Cold Coffee</h3>
+
+                <p class="price">₹99</p>
+
+                <a href="#" class="card-btn">Order Now</a>
+
+            </div>
+
+            <div class="food-card">
+                <img src="{% static 'images/pasta.avif' %}" alt="Pasta">
+
+                <h3>White Sauce Pasta</h3>
+
+                <p class="price">₹179</p>
+
+                <a href="#" class="card-btn">Order Now</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="why-us">
+
+        <h2 class="section-title">Why Choose Sri's Café?</h2>
+
+        <p class="section-subtitle">
+            Fresh • Quality • Hospitality
+        </p>
+
+        <div class="why-container">
+
+            <div class="why-card">
+                <div class="icon">
+                <i class="fa-solid fa-seedling"></i>
+            </div>
+                <h3>Fresh Ingredients</h3>
+                <p>We prepare every dish using fresh and carefully selected ingredients.</p>
+            </div>
+
+            <div class="why-card">
+                    <div class="icon">
+                        <i class="fa-solid fa-mug-hot"></i>
+                    </div>
+                <h3>Premium Coffee</h3>
+                <p>Enjoy rich coffee made from quality beans and served with care.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="icon">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </div>
+                <h3>Fast Service</h3>
+                <p>Quick preparation and friendly service so you never wait too long.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <h3>Friendly Staff</h3>
+                <p>Our team welcomes every customer with warmth and a smile.</p>
+            </div>
+
+        </div>
+
+    </section>
+    <section class="about">
+
+        <div class="about-image">
+            <img src="{% static 'images/cafe.avif' %}" alt="Sri's Café">
+        </div>
+
+        <div class="about-content">
+
+            <h2>About Sri's Café</h2>
+
+            <p>
+                Welcome to Sri's Café, where every meal is prepared with
+                fresh ingredients and every cup of coffee is served with care.
+                We believe great food and warm hospitality create unforgettable moments.
+            </p>
+
+            <ul>
+                <li>✔ Fresh Ingredients</li>
+                <li>✔ Premium Coffee</li>
+                <li>✔ Friendly Environment</li>
+            </ul>
+
+            <a href="#" class="btn primary-btn">
+                Learn More
+            </a>
+
+        </div>
+
+    </section>
+    <section class="gallery">
+
+        <h2>Our Gallery</h2>
+        <p>A glimpse of our café & delicious food.</p>
+
+        <div class="gallery-container">
+
+        
+                    <div class="gallery-item">
+                        <img src="{% static 'images/pizza.avif' %}" alt="Gallery Image">
+                    
+                        <div class="overlay">
+                        <i class="fa-solid fa-magnifying-glass-plus"></i>
+                    </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="{% static 'images/burger.jpg' %}" alt="Gallery Image">
+                    
+                    <div class="overlay">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </div>
+                </div>
+                    <div class="gallery-item">
+                        <img src="{% static 'images/coffee.avif' %}" alt="Gallery Image">
+                    
+                <div class="overlay">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </div>
+                </div>
+                    <div class="gallery-item">
+                        <img src="{% static 'images/dessert.jpg' %}" alt="Gallery Image">
+                    
+            <div class="overlay">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </div>
+                </div>
+                    <div class="gallery-item">
+                        <img src="{% static 'images/pasta.avif' %}" alt="Gallery Image">
+                
+            <div class="overlay">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </div>
+                </div>
+                    <div class="gallery-item">
+                        <img src="{% static 'images/cafe.avif' %}" alt="Gallery Image">
+                
+            <div class="overlay">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </div>
+                </div>
+                
+        </div>
+
+    </section>
+
+    <section class="reviews">
+
+        <h2>What Our Customers Say</h2>
+        <p>We love serving smiles every day.</p>
+
+        <div class="review-container">
+
+            <div class="review-card">
+                <div class="review-profile">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                <p>"Amazing coffee and a cozy atmosphere. Highly recommended!"</p>
+
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+
+                <h4>Rahul Kumar</h4>
+            </div>
+
+            <div class="review-card">
+                <div class="review-profile">
+                <i class="fa-solid fa-user"></i>
+                </div>
+                <p>"Delicious food, quick service, and friendly staff."</p>
+
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+
+                <h4>Priya Sharma</h4>
+            </div>
+
+            <div class="review-card">
+                    <div class="review-profile">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                <p>"One of my favorite cafés. Everything tastes fresh!"</p>
+
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+
+                <h4>Arjun Raj</h4>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="contact">
+
+        <h2>Contact Us</h2>
+
+        <p class="contact-subtitle">
+            We'd love to hear from you.
+        </p>
+
+        <div class="contact-container">
+
+            <!-- Contact Information -->
+
+            <div class="contact-info">
+
+                <h3>Get In Touch</h3>
+
+                <p>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Samayapuram, Tiruchirappalli
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-phone"></i>
+                    +91 98765 43210
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-envelope"></i>
+                    info@sriscafe.com
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-clock"></i>
+                    Open Daily : 8:00 AM – 10:00 PM
+                </p>
+
+            </div>
+
+            <!-- Contact Form -->
+                <form class="contact-form">
+                <input
+                    type="text"
+                    placeholder="Your Name"
+                    required>
+
+                <input
+                    type="email"
+                    placeholder="Your Email"
+                    required>
+
+                <textarea
+                    rows="6"
+                    placeholder="Your Message"
+                    required></textarea>
+
+                <button type="submit">
+                    Send Message
+                </button>
+                </form>
     </div>
+    </section>
 
-    <ul class="nav-links">
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Menu</a></li>
-        <li><a href="#">Gallery</a></li>
-        <li><a href="#">Contact</a></li>
-    </ul>
-</nav>
+    <footer class="footer">
 
-{% endblock %}
+        <div class="footer-content">
+
+            <h2>Sri's Café</h2>
+
+            <p>
+                Fresh Food • Great Coffee • Warm Hospitality
+            </p>
+
+            <div class="footer-contact">
+
+                <p>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Samayapuram, Tiruchirappalli
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-phone"></i>
+                    +91 98765 43210
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-envelope"></i>
+                    info@sriscafe.com
+                </p>
+
+            </div>
+
+            <div class="social-icons">
+
+                <a href="https://www.facebook.com/sriscafe"><i class="fa-brands fa-facebook-f"></i></a>
+
+                <a href="https://www.instagram.com/sriscafe"><i class="fa-brands fa-instagram"></i></a>
+
+                <a href="https://twitter.com/sriscafe"><i class="fa-brands fa-x-twitter"></i></a>
+
+                <a href="https://wa.me/9342808204"><i class="fa-brands fa-whatsapp"></i></a>
+
+            </div>
+
+            <hr>
+
+            <p class="copyright">
+
+                © 2026 Sri's Café | Made with ❤️ by Saranraj
+
+            </p>
+
+        </div>
+
+    </footer>
+
+    {% endblock %}
