@@ -16,22 +16,22 @@
 
     /* Navigation Bar */
 
-    .navbar{
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+   .navbar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 
     padding: 25px 70px;
+    background-color: #6F4E37;
 
-        background-color: #6F4E37;
-    }
-    .navbar{
-        position: fixed;
-        width: 100%;
-        top: 0;
-        left: 0;
-        z-index: 1000;
-    }
+    z-index: 1000;
+    box-sizing: border-box;
+}
     .logo{
         font-size: 28px;
         font-weight: 700;
@@ -57,18 +57,21 @@
         border-bottom: 2px solid #D4A373;
     }
 
+    .menu-toggle{
+    display: none;
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+   }
 
     /* Hero  section */
-    .hero{
-        padding-top: 90px;
-    }
     .hero{
         height: 90vh;
         display: flex;
         justify-content: center;
         align-items: center;
         text-align: center;
-
+        padding-top: 90px;
         background:
             linear-gradient(
                 rgba(0,0,0,0.55),
@@ -103,6 +106,7 @@
     .hero-content{
         margin-top: -70px;
     }
+
 
     .btn{
         text-decoration: none;
@@ -740,3 +744,87 @@
         color:#bbb;
 
     }
+/* ===========================
+   MOBILE RESPONSIVE
+=========================== */
+
+@media (max-width:768px){
+
+    .navbar{
+        padding:15px 20px;
+    }
+    .logo{
+        font-size:20px;
+    }
+
+        .menu-toggle{
+            display:block;
+            font-size:28px;
+        }
+
+      .nav-links{
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: #6F4E37;
+    text-align: center;
+    padding: 20px 0;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.nav-links li{
+    margin: 15px 0;
+}
+
+.nav-links a{
+    font-size: 18px;
+    display: block;
+    padding: 10px;
+}
+
+.nav-links.active{
+    display: flex;
+}
+    .hero-content h1{
+        font-size:38px;
+    }
+
+    .hero-content p{
+        font-size:18px;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .special-container{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .why-container{
+        grid-template-columns:1fr;
+    }
+
+    .about{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .gallery-container{
+        grid-template-columns:1fr;
+    }
+
+    .review-container{
+        grid-template-columns:1fr;
+    }
+
+    .contact-container{
+        grid-template-columns:1fr;
+    }
+
+}
