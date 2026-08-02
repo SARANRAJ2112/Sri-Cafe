@@ -42,63 +42,27 @@
 
     </section>
     <section class="special-section">
+    <div class="special-container">
 
-        <h2 class="section-title">Today's Special</h2>
+    {% for item in menu_items %}
 
-        <p class="section-subtitle">
-            Chef's Handpicked Favorites
-        </p>
+    <div class="food-card">
 
-        <div class="special-container">
+        <img src="{{ item.image.url }}" alt="{{ item.name }}">
 
-            <div class="food-card">
-            
-                <img src="{% static 'images/pizza.avif' %}" alt="Veg Pizza">
-                <h3>Veg Pizza</h3>
+        <h3>{{ item.name }}</h3>
 
-                <p class="price">₹199</p>
+        <p class="price">₹{{ item.price }}</p>
 
-                <a href="#" class="card-btn">Order Now</a>
+        <a href="#" class="card-btn">Order Now</a>
+        
 
-            </div>
+    </div>
 
-            <div class="food-card">
-                <img src="{% static 'images/burger.jpg' %}" alt="Burger">
+    {% endfor %}
 
-                <h3>Cheese Burger</h3>
-
-                <p class="price">₹149</p>
-
-                <a href="#" class="card-btn">Order Now</a>
-
-            </div>
-
-            <div class="food-card">
-                <img src="{% static 'images/coffee.avif' %}" alt="Coffee">
-
-                <h3>Cold Coffee</h3>
-
-                <p class="price">₹99</p>
-
-                <a href="#" class="card-btn">Order Now</a>
-
-            </div>
-
-            <div class="food-card">
-                <img src="{% static 'images/pasta.avif' %}" alt="Pasta">
-
-                <h3>White Sauce Pasta</h3>
-
-                <p class="price">₹179</p>
-
-                <a href="#" class="card-btn">Order Now</a>
-
-            </div>
-
-        </div>
-
-    </section>
-
+</div>
+</section>
     <section class="why-us">
 
         <h2 class="section-title">Why Choose Sri's Café?</h2>
@@ -313,7 +277,7 @@
 
                 <p>
                     <i class="fa-solid fa-phone"></i>
-                    +91 98765 43210
+                    +91 9566801025
                 </p>
 
                 <p>
@@ -323,7 +287,7 @@
 
                 <p>
                     <i class="fa-solid fa-clock"></i>
-                    Open Daily : 8:00 AM – 10:00 PM
+                    Open Daily : 5:00 AM – 10:00 PM
                 </p>
 
             </div>
