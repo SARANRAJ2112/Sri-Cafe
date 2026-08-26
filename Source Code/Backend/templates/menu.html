@@ -1,0 +1,40 @@
+{% extends "base.html" %} {% load static %} {% block title %} Menu | Sri's Café
+{% endblock %} {% block content %}
+
+<section class="menu-page">
+  <h1>Our Menu</h1>
+
+  <p>Fresh food, great taste, made with care.</p>
+
+  <div class="menu-container">
+    {% for item in menu_items %}
+
+    <div class="menu-card">
+      {% if item.image %}
+      <img src="{{ item.image.url }}" alt="{{ item.name }}" />
+      {% endif %}
+
+      <div class="menu-card-content">
+        <h2>{{ item.name }}</h2>
+
+        <p class="menu-category">{{ item.category }}</p>
+
+        <p class="menu-description">{{ item.description }}</p>
+
+        <div class="menu-bottom">
+          <span class="menu-price"> ₹{{ item.price }} </span>
+
+          <a href="#" class="menu-order-btn"> Order Now </a>
+        </div>
+      </div>
+    </div>
+
+    {% empty %}
+
+    <p class="no-menu">No menu items available right now.</p>
+
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends "base.html" %} {% block title %}Order Successful | Sri's Café
+{%endblock %} {% block content %}
+
+<section class="order-success-page">
+  <div class="success-card">
+    <div class="success-icon">✓</div>
+
+    <h1>Payment Successful!</h1>
+
+    <p class="success-message">Thank you for your order from Sri's Café.</p>
+
+    <div class="order-details">
+      <h2>Order Details</h2>
+
+      <p>
+        <strong>Order ID:</strong>
+        #{{ order.id }}
+      </p>
+
+      <p>
+        <strong>Item:</strong>
+        {{ order.item.name }}
+      </p>
+
+      <p>
+        <strong>Quantity:</strong>
+        {{ order.quantity }}
+      </p>
+
+      <p>
+        <strong>Total Amount:</strong>
+        ₹{{ order.total_amount }}
+      </p>
+
+      <p>
+        <strong>Customer:</strong>
+        {{ order.customer_name }}
+      </p>
+
+      <p>
+        <strong>Phone:</strong>
+        {{ order.phone }}
+      </p>
+    </div>
+
+    <a href="{% url 'home' %}" class="home-button"> Back to Home </a>
+  </div>
+</section>
+
+<style>
+  .order-success-page {
+    min-height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+  }
+
+  .success-card {
+    width: 500px;
+    max-width: 100%;
+    text-align: center;
+    background: #fff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  }
+
+  .success-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #16a34a;
+    color: white;
+    font-size: 50px;
+    line-height: 80px;
+    font-weight: bold;
+  }
+
+  .success-card h1 {
+    color: #166534;
+    margin-bottom: 10px;
+  }
+
+  .success-message {
+    color: #555;
+    margin-bottom: 30px;
+  }
+
+  .order-details {
+    text-align: left;
+    background: #f8f5ef;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+  }
+
+  .order-details h2 {
+    margin-top: 0;
+    color: #6f4e37;
+  }
+
+  .order-details p {
+    margin: 10px 0;
+  }
+
+  .home-button {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #6f4e37;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+  }
+
+  .home-button:hover {
+    background: #543927;
+  }
+</style>
+
+{% endblock %}

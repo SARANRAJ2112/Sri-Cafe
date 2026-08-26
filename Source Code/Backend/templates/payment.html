@@ -1,0 +1,353 @@
+{% extends "base.html" %}
+
+{% block title %}
+Payment | Sri's Café
+{% endblock %}
+
+{% block content %}
+
+<section class="payment-page">
+
+    <div class="payment-card">
+
+        <h1>Complete Your Payment</h1>
+
+        <p>
+            {{ order.item.name }} × {{ order.quantity }}
+        </p>
+
+        <h2>
+            ₹{{ order.total_amount }}
+        </h2>
+
+        <button
+            id="rzp-button"
+            type="button"
+        >
+            Pay ₹{{ order.total_amount }}
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- Razorpay Checkout - load only once -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+
+<script>
+
+    console.log("Payment page JavaScript loaded");
+
+    console.log(
+        "Razorpay object:",
+        typeof Razorpay
+    );
+
+
+    const payButton = document.getElementById("rzp-button");
+
+
+    console.log(
+        "Pay button:",
+        payButton
+    );
+
+
+    if (payButton) {
+
+        payButton.addEventListener("click", function () {
+
+            console.log("Pay button clicked");
+
+
+            const options = {
+
+                key: "{{ razorpay_key }}",
+
+                amount: "{{ razorpay_order.amount }}",
+
+                currency: "INR",
+
+                name: "Sri's Café",
+
+                description:
+                    "{{ order.item.name }} x {{ order.quantity }}",
+
+                order_id:
+                    "{{ razorpay_order.id }}",
+
+
+                /*
+                 * SUCCESSFUL PAYMENT
+                 */
+
+                handler: function (response) {
+
+                    console.log(
+                        "===== PAYMENT SUCCESS ====="
+                    );
+
+
+                    console.log(
+                        "Payment ID:",
+                        response.razorpay_payment_id
+                    );
+
+
+                    console.log(
+                        "Order ID:",
+                        response.razorpay_order_id
+                    );
+
+
+                    console.log(
+                        "Signature:",
+                        response.razorpay_signature
+                    );
+
+
+                    /*
+                     * Create form for Django
+                     */
+
+                    const form =
+                        document.createElement("form");
+
+
+                    form.method = "POST";
+
+                    form.action =
+                        "{% url 'verify_payment' %}";
+
+
+                    /*
+                     * CSRF TOKEN
+                     */
+
+                    const csrf =
+                        document.createElement("input");
+
+                    csrf.type = "hidden";
+
+                    csrf.name =
+                        "csrfmiddlewaretoken";
+
+                    csrf.value =
+                        "{{ csrf_token }}";
+
+
+                    /*
+                     * RAZORPAY PAYMENT ID
+                     */
+
+                    const paymentId =
+                        document.createElement("input");
+
+                    paymentId.type = "hidden";
+
+                    paymentId.name =
+                        "razorpay_payment_id";
+
+                    paymentId.value =
+                        response.razorpay_payment_id;
+
+
+                    /*
+                     * RAZORPAY ORDER ID
+                     */
+
+                    const orderId =
+                        document.createElement("input");
+
+                    orderId.type = "hidden";
+
+                    orderId.name =
+                        "razorpay_order_id";
+
+                    orderId.value =
+                        response.razorpay_order_id;
+
+
+                    /*
+                     * RAZORPAY SIGNATURE
+                     */
+
+                    const signature =
+                        document.createElement("input");
+
+                    signature.type = "hidden";
+
+                    signature.name =
+                        "razorpay_signature";
+
+                    signature.value =
+                        response.razorpay_signature;
+
+
+                    /*
+                     * Add fields to form
+                     */
+
+                    form.appendChild(csrf);
+
+                    form.appendChild(paymentId);
+
+                    form.appendChild(orderId);
+
+                    form.appendChild(signature);
+
+
+                    /*
+                     * Add form to page
+                     */
+
+                    document.body.appendChild(form);
+
+
+                    console.log(
+                        "Submitting payment verification..."
+                    );
+
+
+                    /*
+                     * Send to Django
+                     */
+
+                    form.submit();
+
+                },
+
+
+                /*
+                 * CUSTOMER INFORMATION
+                 */
+
+                prefill: {
+
+                    name:
+                        "{{ order.customer_name }}",
+
+                    contact:
+                        "{{ order.phone }}"
+
+                },
+
+
+                /*
+                 * RAZORPAY COLOR
+                 */
+
+                theme: {
+
+                    color: "#6f4e37"
+
+                },
+
+
+                /*
+                 * WHEN CHECKOUT IS CLOSED
+                 */
+
+                modal: {
+
+                    ondismiss: function () {
+
+                        console.log(
+                            "Razorpay popup closed"
+                        );
+
+                    }
+
+                }
+
+            };
+
+
+            console.log(
+                "Razorpay options:",
+                options
+            );
+
+
+            /*
+             * CREATE RAZORPAY INSTANCE
+             */
+
+            const rzp =
+                new Razorpay(options);
+
+
+            /*
+             * PAYMENT FAILURE
+             */
+
+            rzp.on(
+                "payment.failed",
+                function (response) {
+
+                    console.error(
+                        "Payment failed:",
+                        response.error
+                    );
+
+
+                    console.error(
+                        "Code:",
+                        response.error.code
+                    );
+
+
+                    console.error(
+                        "Description:",
+                        response.error.description
+                    );
+
+
+                    console.error(
+                        "Source:",
+                        response.error.source
+                    );
+
+
+                    console.error(
+                        "Step:",
+                        response.error.step
+                    );
+
+
+                    console.error(
+                        "Reason:",
+                        response.error.reason
+                    );
+
+
+                    alert(
+                        "Payment failed: " +
+                        response.error.description
+                    );
+
+                }
+            );
+
+
+            /*
+             * OPEN RAZORPAY CHECKOUT
+             */
+
+            rzp.open();
+
+        });
+
+    } else {
+
+        console.error(
+            "ERROR: Pay button not found!"
+        );
+
+    }
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %} {% block title %} {{ item.name }} | Sri's Café
+{%endblock %} {% block content %}
+
+<section class="menu-detail-page">
+  <div class="menu-detail-card">
+    <!-- Food Image -->
+
+    <div class="menu-detail-image">
+      {% if item.image %}
+
+      <img src="{{ item.image.url }}" alt="{{ item.name }}" />
+
+      {% endif %}
+    </div>
+
+    <!-- Food Information -->
+
+    <div class="menu-detail-content">
+      <span class="detail-category"> {{ item.category }} </span>
+
+      <h1>{{ item.name }}</h1>
+
+      <p class="detail-description">{{ item.description }}</p>
+
+      <div class="detail-price">₹{{ item.price }}</div>
+
+      <div class="detail-actions">
+        <a href="{% url 'order_form' item.id %}" class="detail-order-btn">
+          Order Now
+        </a>
+
+        <a href="{% url 'menu' %}" class="detail-back-btn"> ← Back to Menu </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

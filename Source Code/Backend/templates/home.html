@@ -54,7 +54,9 @@
 
         <p class="price">₹{{ item.price }}</p>
 
-        <a href="#" class="card-btn">Order Now</a>
+        <a href="{% url 'menu_detail' item.id %}" class="card-btn">
+            View Details
+        </a>
         
 
     </div>
@@ -293,19 +295,23 @@
             </div>
 
             <!-- Contact Form -->
-                <form class="contact-form">
+                <form method="POST" class="contact-form">
+                  {% csrf_token %}
                 <input
                     type="text"
+                    name="name"
                     placeholder="Your Name"
                     required>
 
                 <input
                     type="email"
+                    name="email"
                     placeholder="Your Email"
                     required>
 
                 <textarea
                     rows="6"
+                    name="message"
                     placeholder="Your Message"
                     required></textarea>
 

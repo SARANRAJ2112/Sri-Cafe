@@ -1,0 +1,56 @@
+{% extends "base.html" %} {% block title %}Order {{ item.name }} | Sri's Café
+{%endblock %} {% block content %}
+
+<section class="order-page">
+  <div class="order-card">
+    <div class="order-item">
+      {% if item.image %}
+      <img src="{{ item.image.url }}" alt="{{ item.name }}" />
+      {% endif %}
+
+      <div>
+        <h2>{{ item.name }}</h2>
+        <p>₹{{ item.price }} per item</p>
+      </div>
+    </div>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <label>Your Name</label>
+
+      <input
+        type="text"
+        name="customer_name"
+        placeholder="Enter your name"
+        required
+      />
+
+      <label>Phone Number</label>
+
+      <input
+        type="tel"
+        name="phone"
+        placeholder="Enter your phone number"
+        required
+      />
+
+      <label>Quantity</label>
+
+      <input type="number" name="quantity" min="1" value="1" required />
+
+      <label>Address</label>
+
+      <textarea
+        name="address"
+        rows="4"
+        placeholder="Enter your address"
+        required
+      ></textarea>
+
+      <button type="submit">Proceed to Payment</button>
+    </form>
+  </div>
+</section>
+
+{% endblock %}

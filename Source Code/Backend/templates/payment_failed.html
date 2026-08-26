@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}
+Payment Failed | Sri's Café
+{% endblock %}
+
+{% block content %}
+
+<section class="payment-page">
+
+    <div class="payment-card">
+
+        <h1>Payment Failed</h1>
+
+        <p>
+            Sorry {{ order.customer_name }}, we could not verify your payment.
+        </p>
+
+        <p>
+            Your order has not been marked as paid.
+        </p>
+
+        <a href="{% url 'menu' %}">
+            Back to Menu
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

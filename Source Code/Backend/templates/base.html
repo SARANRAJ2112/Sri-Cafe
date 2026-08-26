@@ -1,31 +1,62 @@
 {% load static %}
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>{% block title %}Sri's Café{% endblock %}</title>
 
+    <!-- Font Awesome -->
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-</head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
 
-<body>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-{% block content %}
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
 
-{% endblock %}
+    <!-- Main CSS -->
 
-<script src="{% static 'js/script.js' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
 
+  <body>
+    <!-- Success Message -->
 
-</script>
+    {% if messages %} {% for message in messages %}
 
-</body>
+    <div class="success-message">
+      <button class="success-close" type="button">×</button>
+
+      <div class="success-icon">✓</div>
+
+      <h2>Thank You!</h2>
+
+      <p>{{ message }}</p>
+
+      <button class="success-button" type="button">☕ Great!</button>
+    </div>
+
+    {% endfor %} {% endif %}
+
+    <!-- Page Content -->
+
+    {% block content %} {% endblock %}
+
+    <!-- Main JavaScript -->
+
+    <script src="{% static 'js/script.js' %}"></script>
+  </body>
 </html>
