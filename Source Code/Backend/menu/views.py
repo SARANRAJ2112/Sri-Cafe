@@ -1,8 +1,16 @@
+import csv
+import razorpay
 from django.shortcuts import render, get_object_or_404, redirect
+from django.http import JsonResponse
 from django.contrib import messages
 from .models import Menu, Contact , Order
-import razorpay
+from django.utils import timezone
+from django.db.models import Count, Sum
+from datetime import timedelta
+from .models import Order
+from django.http import HttpResponse
 from django.conf import settings
+
 def home(request):
 
     if request.method == "POST":
@@ -116,6 +124,33 @@ def order_success(request, id):
     return render(request, "order_success.html", {
         "order": order,
     })
+def order_status(request, id):
+
+    order = get_object_or_404(
+        Order,
+        id=id
+    )
+
+    return render(
+        request,
+        "order_status.html",
+        {
+            "order": order
+        }
+    )
+def order_status_api(request, id):
+
+    order = get_object_or_404(
+        Order,
+        id=id
+    )
+
+    return JsonResponse({
+        "order_status": order.order_status,
+        "order_status_display": order.get_order_status_display(),
+        "payment_status": order.payment_status,
+    })
+
 def verify_payment(request):
 
     if request.method != "POST":
@@ -278,3 +313,322 @@ def verify_payment(request):
                 "error": "Unable to verify payment."
             }
         )
+def dashboard(request):
+
+    # =========================
+    # BASIC DASHBOARD COUNTS
+    # =========================
+
+    total_orders = Order.objects.count()
+
+    paid_orders = Order.objects.filter(
+        payment_status="PAID"
+    ).count()
+
+    total_sales = Order.objects.filter(
+        payment_status="PAID"
+    ).aggregate(
+        total=Sum("total_amount")
+    )["total"] or 0
+
+
+    # =========================
+    # ORDER STATUS
+    # =========================
+
+    pending_orders = Order.objects.filter(
+        order_status="PLACED"
+    ).count()
+
+    preparing_orders = Order.objects.filter(
+        order_status="PREPARING"
+    ).count()
+
+    ready_orders = Order.objects.filter(
+        order_status="READY"
+    ).count()
+
+    completed_orders = Order.objects.filter(
+        order_status="COMPLETED"
+    ).count()
+
+
+    # =========================
+    # TODAY
+    # =========================
+
+    today = timezone.localdate()
+
+    today_orders = Order.objects.filter(
+        ordered_at__date=today
+    ).count()
+
+    today_paid_orders = Order.objects.filter(
+        ordered_at__date=today,
+        payment_status="PAID"
+    ).count()
+
+    today_sales = Order.objects.filter(
+        ordered_at__date=today,
+        payment_status="PAID"
+    ).aggregate(
+        total=Sum("total_amount")
+    )["total"] or 0
+
+    today_completed_orders = Order.objects.filter(
+        ordered_at__date=today,
+        order_status="COMPLETED"
+    ).count()
+
+
+    # =========================
+    # THIS MONTH
+    # =========================
+
+    month_start = today.replace(day=1)
+
+    monthly_orders = Order.objects.filter(
+        ordered_at__date__gte=month_start
+    ).count()
+
+    monthly_paid_orders = Order.objects.filter(
+        ordered_at__date__gte=month_start,
+        payment_status="PAID"
+    ).count()
+
+    monthly_sales = Order.objects.filter(
+        ordered_at__date__gte=month_start,
+        payment_status="PAID"
+    ).aggregate(
+        total=Sum("total_amount")
+    )["total"] or 0
+
+
+    # =========================
+    # LATEST 5 ORDERS
+    # =========================
+
+    recent_orders = Order.objects.select_related(
+        "item"
+    ).order_by(
+        "-ordered_at"
+    )[:5]
+
+
+    # =========================
+    # TOP SELLING ITEMS
+    # =========================
+
+    top_items = Order.objects.filter(
+        payment_status="PAID"
+    ).values(
+        "item__name"
+    ).annotate(
+        order_count=Count("id"),
+        total_quantity=Sum("quantity")
+    ).order_by(
+        "-total_quantity"
+    )[:5]
+
+
+    # =========================
+    # LAST 7 DAYS SALES
+    # =========================
+
+    sales_data = []
+
+    for i in range(6, -1, -1):
+
+        date = today - timedelta(days=i)
+
+        total = Order.objects.filter(
+            ordered_at__date=date,
+            payment_status="PAID"
+        ).aggregate(
+            total=Sum("total_amount")
+        )["total"] or 0
+
+        sales_data.append({
+            "date": date.strftime("%a"),
+            "amount": float(total),
+        })
+
+
+    # =========================
+    # CONTEXT
+    # =========================
+
+    context = {
+
+        # Overall
+        "total_orders": total_orders,
+        "paid_orders": paid_orders,
+        "total_sales": total_sales,
+
+        # Status
+        "pending_orders": pending_orders,
+        "preparing_orders": preparing_orders,
+        "ready_orders": ready_orders,
+        "completed_orders": completed_orders,
+
+        # Today
+        "today_orders": today_orders,
+        "today_paid_orders": today_paid_orders,
+        "today_sales": today_sales,
+        "today_completed_orders": today_completed_orders,
+
+        # This month
+        "monthly_orders": monthly_orders,
+        "monthly_paid_orders": monthly_paid_orders,
+        "monthly_sales": monthly_sales,
+
+        # Orders
+        "recent_orders": recent_orders,
+
+        # Top items
+        "top_items": top_items,
+
+        # Chart
+        "sales_data": sales_data,
+    }
+
+    
+    
+    return render(
+        request,
+        "dashboard.html",
+        context
+    )
+def download_sales_report(request):
+
+    orders = Order.objects.filter(
+        payment_status="PAID"
+    ).select_related(
+        "item"
+    ).order_by(
+        "-ordered_at"
+    )
+
+    response = HttpResponse(
+        content_type="text/csv"
+    )
+
+    response["Content-Disposition"] = (
+        'attachment; filename="sri_cafe_sales_report.csv"'
+    )
+
+    writer = csv.writer(response)
+
+    writer.writerow([
+        "Order ID",
+        "Customer",
+        "Phone",
+        "Item",
+        "Quantity",
+        "Total Amount",
+        "Payment Status",
+        "Order Status",
+        "Ordered At",
+    ])
+
+    for order in orders:
+
+        writer.writerow([
+            order.id,
+            order.customer_name,
+            order.phone,
+            order.item.name,
+            order.quantity,
+            order.total_amount,
+            order.payment_status,
+            order.order_status,
+            order.ordered_at,
+        ])
+
+    return response
+def sales_report(request):
+
+    today = timezone.localdate()
+
+    start_date = request.GET.get("start_date")
+    end_date = request.GET.get("end_date")
+
+    report_type = request.GET.get("report", "today")
+
+    if report_type == "today":
+
+        start_date = today
+        end_date = today
+
+    elif report_type == "7days":
+
+        start_date = today - timedelta(days=6)
+        end_date = today
+
+    elif report_type == "month":
+
+        start_date = today.replace(day=1)
+        end_date = today
+
+    elif report_type == "custom":
+
+        if start_date:
+            start_date = timezone.datetime.strptime(
+                start_date,
+                "%Y-%m-%d"
+            ).date()
+        else:
+            start_date = today
+
+        if end_date:
+            end_date = timezone.datetime.strptime(
+                end_date,
+                "%Y-%m-%d"
+            ).date()
+        else:
+            end_date = today
+
+    orders = Order.objects.filter(
+        payment_status="PAID",
+        ordered_at__date__gte=start_date,
+        ordered_at__date__lte=end_date
+    ).select_related(
+        "item"
+    ).order_by(
+        "-ordered_at"
+    )
+
+    total_orders = orders.count()
+
+    total_sales = orders.aggregate(
+        total=Sum("total_amount")
+    )["total"] or 0
+
+    total_quantity = orders.aggregate(
+        total=Sum("quantity")
+    )["total"] or 0
+
+    top_items = orders.values(
+        "item__name"
+    ).annotate(
+        quantity=Sum("quantity")
+    ).order_by(
+        "-quantity"
+    )[:5]
+
+    context = {
+        "orders": orders,
+        "start_date": start_date,
+        "end_date": end_date,
+        "report_type": report_type,
+        "total_orders": total_orders,
+        "total_sales": total_sales,
+        "total_quantity": total_quantity,
+        "top_items": top_items,
+    }
+
+    return render(
+        request,
+        "sales_report.html",
+        context
+    )

@@ -43,7 +43,19 @@
       </p>
     </div>
 
-    <a href="{% url 'home' %}" class="home-button"> Back to Home </a>
+    <a
+    href="{% url 'order_status' order.id %}"
+    class="home-button"
+>
+    Track My Order
+</a>
+
+<a
+    href="{% url 'home' %}"
+    class="home-button"
+>
+    Back to Home
+</a>
   </div>
 </section>
 

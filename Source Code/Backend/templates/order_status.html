@@ -1,0 +1,284 @@
+{% extends "base.html" %} {% block title %} Order Status | Sri's Café
+{%endblock%} {% block content %}
+
+<section class="order-status-page">
+  <div class="status-card">
+    <h1>Track Your Order</h1>
+
+    <p class="order-number">Order #{{ order.id }}</p>
+
+    <div class="status-item">
+      <h2>{{ order.item.name }}</h2>
+
+      <p>Quantity: {{ order.quantity }}</p>
+
+      <p>Total: ₹{{ order.total_amount }}</p>
+    </div>
+
+    <div class="status-tracker">
+      <div
+        class="status-step {% if order.order_status == 'PLACED' or order.order_status == 'PREPARING' or order.order_status == 'READY' or order.order_status == 'COMPLETED' %} active {% endif %}"
+      >
+        <div class="status-circle">1</div>
+
+        <span>Placed</span>
+      </div>
+
+      <div class="status-line"></div>
+
+      <div
+        class="status-step {% if order.order_status == 'PREPARING' or order.order_status == 'READY' or order.order_status == 'COMPLETED' %} active {% endif %}"
+      >
+        <div class="status-circle">2</div>
+
+        <span>Preparing</span>
+      </div>
+
+      <div class="status-line"></div>
+
+      <div
+        class="status-step {% if order.order_status == 'READY' or order.order_status == 'COMPLETED' %} active {% endif %}"
+      >
+        <div class="status-circle">3</div>
+
+        <span>Ready</span>
+      </div>
+
+      <div class="status-line"></div>
+
+      <div
+        class="status-step {% if order.order_status == 'COMPLETED' %} active {% endif %}"
+      >
+        <div class="status-circle">4</div>
+
+        <span>Completed</span>
+      </div>
+    </div>
+
+    <div class="current-status">
+      <p>Current Status</p>
+
+      <h2 id="current-status">{{ order.get_order_status_display }}</h2>
+
+      <small id="status-update"> Checking for updates... </small>
+    </div>
+
+    {% if order.payment_status == "PAID" %}
+
+    <p class="payment-success">✓ Payment Successful</p>
+
+    {% else %}
+
+    <p class="payment-pending">Payment Pending</p>
+
+    {% endif %}
+
+    <a href="{% url 'home' %}" class="home-button"> Back to Home </a>
+  </div>
+</section>
+
+<style>
+  .order-status-page {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+  }
+
+  .status-card {
+    width: 700px;
+    max-width: 100%;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    text-align: center;
+  }
+
+  .status-card h1 {
+    color: #6f4e37;
+    margin-bottom: 8px;
+  }
+
+  .order-number {
+    color: #777;
+    margin-bottom: 30px;
+  }
+
+  .status-item {
+    background: #f8f5ef;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 40px;
+  }
+
+  .status-item h2 {
+    color: #6f4e37;
+    margin-bottom: 10px;
+  }
+
+  .status-tracker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 40px 0;
+  }
+
+  .status-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 80px;
+  }
+
+  .status-circle {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #ddd;
+    color: #777;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+
+  .status-step.active .status-circle {
+    background: #6f4e37;
+    color: white;
+  }
+
+  .status-step span {
+    font-size: 13px;
+    color: #777;
+  }
+
+  .status-step.active span {
+    color: #6f4e37;
+    font-weight: bold;
+  }
+
+  .status-line {
+  width: 60px;
+  height: 3px;
+  background: #ddd;
+  margin-bottom: 25px;
+  transition: background 0.3s ease;
+}
+
+.status-line.active {
+  background: #6f4e37;
+}
+
+  .current-status {
+    background: #f8f5ef;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+
+  .current-status p {
+    margin: 0 0 5px;
+    color: #777;
+  }
+
+  .current-status h2 {
+    margin: 0;
+    color: #6f4e37;
+  }
+
+  .payment-success {
+    color: #15803d;
+    font-weight: bold;
+  }
+
+  .payment-pending {
+    color: #b45309;
+    font-weight: bold;
+  }
+
+  .home-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #6f4e37;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+  }
+
+  .home-button:hover {
+    background: #543927;
+  }
+</style>
+
+<script>
+  const orderId = "{{ order.id }}";
+
+  const statusUrl = `/order/status/${orderId}/api/`;
+
+  async function checkOrderStatus() {
+    try {
+      const response = await fetch(statusUrl);
+
+      if (!response.ok) {
+        return;
+      }
+
+      const data = await response.json();
+
+      const statusElement = document.getElementById("current-status");
+
+      const updateElement = document.getElementById("status-update");
+
+      statusElement.textContent = data.order_status_display;
+
+      updateTracker(data.order_status);
+
+      updateElement.textContent = "Status updated just now";
+    } catch (error) {
+      console.error("Status update failed:", error);
+    }
+  }
+
+ function updateTracker(status) {
+  const steps = {
+    PLACED: 1,
+    PREPARING: 2,
+    READY: 3,
+    COMPLETED: 4,
+  };
+
+  const currentStep = steps[status] || 1;
+
+  const statusSteps = document.querySelectorAll(".status-step");
+  const statusLines = document.querySelectorAll(".status-line");
+
+  // Update circles
+  statusSteps.forEach(function (step, index) {
+    if (index < currentStep) {
+      step.classList.add("active");
+    } else {
+      step.classList.remove("active");
+    }
+  });
+
+  // Update connecting lines
+  statusLines.forEach(function (line, index) {
+    if (index < currentStep - 1) {
+      line.classList.add("active");
+    } else {
+      line.classList.remove("active");
+    }
+  });
+}
+
+  // Check immediately
+  checkOrderStatus();
+
+  // Check every 5 seconds
+  setInterval(checkOrderStatus, 5000);
+</script>
+{% endblock %}
